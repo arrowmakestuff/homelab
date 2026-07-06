@@ -2,8 +2,8 @@
 
 PBS_MAC="AA:BB:CC:DD:EE:FF" # MAC address of the PBS you use for backup
 PBS_IP="192.168.1.1"    # IP address of the PBS you use for backup
-MAX_TRIES=5    # Maximum number of attempts to wake up the PBS
-TIME_INTERVAL=15    # Time interval in seconds between wake up attempts and checks
+MAX_ATTEMPTS=5    # Maximum number of attempts to wake up the PBS
+TIME_TO_BOOT=15    # Time interval in seconds between wake up attempts and checks
 
 # --- Functions ---
 
@@ -19,13 +19,13 @@ wakeServer(){
     COUNTER=0
         until isOnline; do
             ((COUNTER++))
-            if [ "$COUNTER" -gt "$MAX_TRIES" ]; then
-                writeLog "Backup server: $PBS_IP did not turn on after $MAX_TRIES attempts!"
+            if [ "$COUNTER" -gt "$MAX_ATTEMPTS" ]; then
+                writeLog "Backup server: $PBS_IP did not turn on after $MAX_ATTEMPTS attempts!"
                 exit 1
             fi
-            writeLog "Waking Up: sending magic packet to $PBS_IP (attempt $COUNTER/$MAX_TRIES)..."
+            writeLog "Waking Up: sending magic packet to $PBS_IP (attempt $COUNTER/$MAX_ATTEMPTS)..."
             wakeonlan "$PBS_MAC" >/dev/null
-            sleep "$TIME_INTERVAL"
+            sleep "$TIME_TO_BOOT"
         done
         sleep 30 # Wait a bit for the server to be fully ready
 }

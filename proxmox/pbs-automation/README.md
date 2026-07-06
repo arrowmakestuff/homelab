@@ -19,8 +19,8 @@ Use this script if your PBS is normally powered off and you want Proxmox to star
 2. Edit the script and set your backup server values:
    - `PBS_MAC` - MAC address of the PBS
    - `PBS_IP` - IP address of the PBS
-   - `MAX_TRIES` - number of wake attempts
-   - `TIME_INTERVAL` - seconds between attempts
+   - `MAX_ATTEMPTS` - number of wake attempts
+   - `TIME_TO_BOOT` - seconds between attempts
 3. Ensure required tools are installed on the Proxmox host:
    - `wakeonlan`
    - `ssh`
@@ -50,6 +50,6 @@ Use this script if your PBS is normally powered off and you want Proxmox to star
 ```bash
 PBS_MAC="AA:BB:CC:DD:EE:FF"
 PBS_IP="192.168.1.1"
-MAX_TRIES=5
-TIME_INTERVAL=15
+MAX_ATTEMPTS=5
+TIME_TO_BOOT=15
 ```
