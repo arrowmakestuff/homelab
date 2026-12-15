@@ -1,16 +1,18 @@
 #!/bin/bash
 
 SYNC_PAIRS=(
-    "/mnt/pve/internal-hdd/dump -> /mnt/pve/external-hdd/dump"
-    "/mnt/pve/internal-hdd/private/samba -> /mnt/pve/external-hdd/private/samba-backup"
+    "from_path_1 -> to_path_1"
+    "from_path_2 -> to_path_2"
 )
 
 REQUIRED_MOUNTS=(
-    "/mnt/pve/external-hdd"
+    "required_mount_1"
+    "required_mount_2"
 )
 
 EXCLUDES=(
-    ""
+    "exclude_path_1"
+    "exclude_path_2"
 )
 
 RSYNC_FLAGS=(-av --delete)
